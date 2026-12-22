@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18"><title>ENVISENSE Dashboard</title><link rel="stylesheet" href="style.css"></head><body>
+<header><a class="brand" href="./"><span class="logo">E</span><span><b>ENVISENSE</b><small>ENVIRONMENTAL INTELLIGENCE</small></span></a><div><span id="connection" class="pill">NOT CONNECTED</span> <button id="logout" class="secondary hidden">Sign out</button></div></header>
+<main><section id="login" class="login"><div class="panel"><div class="eyebrow">REMOTE MONITORING PORTAL</div><h1>Welcome to ENVISENSE</h1><p>Sign in with your Firebase dashboard account.</p><form id="loginForm"><label>Email<input id="email" type="email" required></label><label>Password<input id="password" type="password" required></label><button class="primary">Sign in</button><p id="error" class="error"></p></form></div></section>
+<section id="dashboard" class="hidden"><div class="hero"><div><div class="eyebrow">LIVE MONITORING / DEVICE 01</div><h1>Environmental Overview</h1><p>Live sensor telemetry from your ESP32.</p></div><div class="panel"><b id="deviceState">WAITING</b><p id="updatedAt">Waiting for device data</p></div></div>
+<h2>Sensor overview</h2><section class="cards">
+<article><small>MQ-2 · SMOKE / GAS RESPONSE</small><strong id="mq2">—</strong><p id="mq2State">Raw ADC</p></article>
+<article><small>MQ-7 · CO SENSOR RESPONSE</small><strong id="mq7">—</strong><p id="mq7State">Raw ADC</p></article>
+<article><small>DHT11 · TEMPERATURE</small><strong><span id="temperature">—</span> °C</strong><p>Ambient temperature</p></article>
+<article><small>DHT11 · HUMIDITY</small><strong><span id="humidity">—</span> %</strong><p>Relative humidity</p></article></section>
+<div id="alert" class="alert">Waiting for sensor data.</div><h2>Live sensor analytics</h2><section class="charts"><article><h3>MQ-2 response</h3><canvas id="c1"></canvas></article><article><h3>MQ-7 response</h3><canvas id="c2"></canvas></article><article><h3>Temperature</h3><canvas id="c3"></canvas></article><article><h3>Humidity</h3><canvas id="c4"></canvas></article></section>
+</section><footer>ENVISENSE · MQ readings are raw ADC values, not certified gas concentrations.</footer></main><script type="module" src="app.js"></script></body></html>
