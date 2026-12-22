@@ -1,7 +1,7 @@
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {getDatabase,ref,onValue} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-const config={apiKey:"AIzaSyBRBMJJKdTd_XwI4InKliK8-F3rwPLCDEU",authDomain:"iotd-e4676.firebaseapp.com",databaseURL:"https://iotd-e4676-default-rtdb.firebaseio.com",projectId:"iotd-e4676",storageBucket:"iotd-e4676.firebasestorage.app",messagingSenderId:"1049772201171",appId:"1:1049772201171:web:5f07914720a1a49bab0b26"};
+const config={apiKey: "AIzaSyBRMBJJkdTd_XwI4InKliK8-F3rwPLCDEU",authDomain:"iotd-e4676.firebaseapp.com",databaseURL:"https://iotd-e4676-default-rtdb.firebaseio.com",projectId:"iotd-e4676",storageBucket:"iotd-e4676.firebasestorage.app",messagingSenderId:"1049772201171",appId:"1:1049772201171:web:5f07914720a1a49bab0b26"};
 const app=initializeApp(config),auth=getAuth(app),db=getDatabase(app),$=id=>document.getElementById(id);
 const hist={mq2:[],mq7:[],temperature:[],humidity:[]};let stop=null;
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("error").textContent="";try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(err){$("error").textContent="Sign-in failed: "+err.code}});
